@@ -1,0 +1,2143 @@
+<!DOCTYPE html>
+<html lang="uz" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haydovchilar - Yuk.uz | Yuk Tashish Platformasi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --primary-light: #4895ef;
+            --secondary: #7209b7;
+            --success: #4cc9f0;
+            --danger: #f72585;
+            --warning: #f8961e;
+            --white: #ffffff;
+            --gray-50: #f8f9fa;
+            --gray-100: #e9ecef;
+            --gray-200: #dee2e6;
+            --gray-300: #ced4da;
+            --gray-400: #adb5bd;
+            --gray-500: #6c757d;
+            --gray-600: #495057;
+            --gray-700: #343a40;
+            --gray-800: #212529;
+            --gray-900: #121416;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.12);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.1);
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --space-sm: 1rem;
+            --space-md: 1.5rem;
+            --space-lg: 2rem;
+            --space-xl: 3rem;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea0d 0%, #764ba20d 100%);
+            min-height: 100vh;
+            color: var(--gray-800);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 var(--space-md);
+        }
+
+        /* Header Styles */
+        .header {
+            background: var(--white);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .nav {
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: var(--space-lg);
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--gray-600);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-md);
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: var(--space-xl) 0;
+        }
+
+        .page-header {
+            margin-bottom: var(--space-xl);
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            color: var(--gray-900);
+            margin-bottom: var(--space-sm);
+        }
+
+        .page-header p {
+            color: var(--gray-600);
+            font-size: 1.125rem;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-lg);
+            margin-bottom: var(--space-xl);
+        }
+
+        .stat-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--gray-100);
+            transition: transform 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+        }
+
+        .stat-card.total::before { background: linear-gradient(135deg, var(--primary), var(--secondary)); }
+        .stat-card.online::before { background: linear-gradient(135deg, var(--success), #3ab8d9); }
+        .stat-card.offline::before { background: linear-gradient(135deg, var(--warning), #ffb347); }
+        .stat-card.verified::before { background: linear-gradient(135deg, #7209b7, #4361ee); }
+
+        .stat-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: var(--space-sm);
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .stat-card.total .stat-icon { background: rgba(67, 97, 238, 0.1); color: var(--primary); }
+        .stat-card.online .stat-icon { background: rgba(76, 201, 240, 0.1); color: var(--success); }
+        .stat-card.offline .stat-icon { background: rgba(248, 150, 30, 0.1); color: var(--warning); }
+        .stat-card.verified .stat-icon { background: rgba(114, 9, 183, 0.1); color: var(--secondary); }
+
+        .stat-trend {
+            font-size: 0.875rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .trend-up { background: rgba(76, 201, 240, 0.1); color: var(--success); }
+        .trend-down { background: rgba(247, 37, 133, 0.1); color: var(--danger); }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            line-height: 1;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--gray-500);
+        }
+
+        /* Controls Bar */
+        .controls-bar {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: var(--space-md);
+            margin-bottom: var(--space-lg);
+            box-shadow: var(--shadow-md);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-md);
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 3rem;
+            border: 1px solid var(--gray-300);
+            border-radius: var(--radius-md);
+            font-size: 0.875rem;
+            transition: all 0.2s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-400);
+        }
+
+        .filters {
+            display: flex;
+            gap: var(--space-sm);
+            align-items: center;
+        }
+
+        .filter-select {
+            padding: 0.75rem 2.5rem 0.75rem 1rem;
+            border: 1px solid var(--gray-300);
+            border-radius: var(--radius-md);
+            font-size: 0.875rem;
+            background: var(--white);
+            color: var(--gray-700);
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%236c757d' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 16px;
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 0.875rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: var(--white);
+        }
+
+        .btn-success:hover {
+            background: #3ab8d9;
+            transform: translateY(-2px);
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.75rem;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid var(--gray-200);
+            margin-bottom: var(--space-lg);
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 1rem 1.5rem;
+            border-bottom: 2px solid transparent;
+            font-weight: 500;
+            color: var(--gray-600);
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+            position: relative;
+        }
+
+        .tab:hover {
+            color: var(--primary);
+        }
+
+        .tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .tab-badge {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: var(--danger);
+            color: var(--white);
+            font-size: 0.75rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Drivers Grid */
+        .drivers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: var(--space-lg);
+            margin-bottom: var(--space-xl);
+        }
+
+        .driver-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s;
+            border: 1px solid var(--gray-100);
+            position: relative;
+        }
+
+        .driver-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-light);
+        }
+
+        .driver-card.featured::before {
+            content: 'Featured';
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-md);
+            font-size: 0.75rem;
+            font-weight: 600;
+            z-index: 1;
+        }
+
+        .driver-header {
+            padding: var(--space-lg);
+            border-bottom: 1px solid var(--gray-100);
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-md);
+        }
+
+        .driver-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 2rem;
+            font-weight: 700;
+            border: 4px solid var(--white);
+            box-shadow: var(--shadow-sm);
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .driver-status {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            border: 2px solid var(--white);
+        }
+
+        .status-online { background: var(--success); }
+        .status-offline { background: var(--gray-400); }
+        .status-busy { background: var(--warning); }
+
+        .driver-info {
+            flex: 1;
+        }
+
+        .driver-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .driver-verified {
+            color: var(--success);
+            font-size: 0.875rem;
+        }
+
+        .driver-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .star {
+            color: #ffc107;
+        }
+
+        .rating-text {
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-left: 0.25rem;
+        }
+
+        .rating-count {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+        }
+
+        .driver-id {
+            font-family: 'Courier New', monospace;
+            color: var(--gray-500);
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .driver-location {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--gray-600);
+            font-size: 0.875rem;
+        }
+
+        .driver-location i {
+            color: var(--primary);
+        }
+
+        .driver-details {
+            padding: var(--space-md);
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-sm);
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .detail-label {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .detail-value {
+            font-weight: 600;
+            color: var(--gray-900);
+            font-size: 0.875rem;
+        }
+
+        .detail-value.phone {
+            font-family: 'Courier New', monospace;
+        }
+
+        .driver-stats {
+            padding: var(--space-md);
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-sm);
+            text-align: center;
+            background: var(--gray-50);
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .stat-number {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .driver-actions {
+            padding: var(--space-md);
+            display: flex;
+            gap: var(--space-sm);
+            background: var(--white);
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 0.75rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--gray-300);
+            background: var(--white);
+            color: var(--gray-700);
+            font-weight: 600;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .action-btn:hover {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+
+        .action-btn.call:hover { background: var(--success); border-color: var(--success); }
+        .action-btn.message:hover { background: var(--primary); border-color: var(--primary); }
+        .action-btn.assign:hover { background: var(--secondary); border-color: var(--secondary); }
+
+        /* Map Preview */
+        .map-preview {
+            background: linear-gradient(135deg, #e0f7fa, #bbdefb);
+            height: 200px;
+            border-radius: var(--radius-md);
+            margin-top: var(--space-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray-600);
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .driver-marker {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: var(--primary);
+            border-radius: 50%;
+            border: 3px solid var(--white);
+            box-shadow: var(--shadow-md);
+            transform: translate(-50%, -50%);
+        }
+
+        .driver-marker::after {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: var(--white);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--space-md);
+            border-top: 1px solid var(--gray-200);
+            background: var(--white);
+            border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+            box-shadow: var(--shadow-md);
+        }
+
+        .pagination-info {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+        }
+
+        .pagination-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .page-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--gray-300);
+            background: var(--white);
+            color: var(--gray-600);
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .page-btn:hover:not(:disabled) {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+
+        .page-btn.active {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+
+        .page-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Empty State */
+        .empty-state {
+            padding: var(--space-xl);
+            text-align: center;
+            color: var(--gray-500);
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            margin-bottom: var(--space-xl);
+        }
+
+        .empty-icon {
+            font-size: 4rem;
+            color: var(--gray-300);
+            margin-bottom: var(--space-md);
+        }
+
+        .empty-state h3 {
+            font-size: 1.5rem;
+            margin-bottom: var(--space-sm);
+            color: var(--gray-700);
+        }
+
+        .empty-state p {
+            max-width: 400px;
+            margin: 0 auto var(--space-lg);
+            line-height: 1.6;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-md);
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .modal-header {
+            padding: var(--space-lg);
+            border-bottom: 1px solid var(--gray-100);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--gray-900);
+        }
+
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray-500);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .modal-close:hover {
+            background: var(--gray-100);
+            color: var(--gray-700);
+        }
+
+        .modal-body {
+            padding: var(--space-lg);
+        }
+
+        .modal-footer {
+            padding: var(--space-lg);
+            border-top: 1px solid var(--gray-100);
+            display: flex;
+            justify-content: flex-end;
+            gap: var(--space-sm);
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius-md);
+            background: var(--success);
+            color: white;
+            font-weight: 500;
+            box-shadow: var(--shadow-lg);
+            z-index: 9999;
+            animation: slideIn 0.3s ease-out;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .notification.error {
+            background: var(--danger);
+        }
+
+        .notification.warning {
+            background: var(--warning);
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes slideOut {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 var(--space-sm);
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .controls-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box {
+                min-width: 100%;
+            }
+
+            .filters {
+                width: 100%;
+                flex-wrap: wrap;
+            }
+
+            .filter-select {
+                flex: 1;
+                min-width: 150px;
+            }
+
+            .tabs {
+                overflow-x: auto;
+                padding-bottom: 0.5rem;
+            }
+
+            .tab {
+                padding: 0.75rem 1rem;
+            }
+
+            .drivers-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .driver-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .driver-avatar {
+                align-self: center;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .driver-stats {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .driver-actions {
+                flex-direction: column;
+            }
+
+            .action-btn {
+                width: 100%;
+            }
+
+            .pagination {
+                flex-direction: column;
+                gap: var(--space-sm);
+                text-align: center;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            .header,
+            .controls-bar,
+            .driver-actions,
+            .pagination {
+                display: none !important;
+            }
+
+            .driver-card {
+                box-shadow: none;
+                border: 1px solid var(--gray-300);
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="#" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-truck-loading"></i>
+                    </div>
+                    <span>Yuk.uz</span>
+                </a>
+                
+                <div class="nav-menu">
+                    <a href="#" class="nav-link">Asosiy</a>
+                    <a href="#" class="nav-link">Yuklar</a>
+                    <a href="#" class="nav-link active">Haydovchilar</a>
+                    <a href="#" class="nav-link">Xarita</a>
+                    <a href="#" class="nav-link">Narxlar</a>
+                    <a href="#" class="nav-link">Yordam</a>
+                    <div class="user-profile">
+                        <div style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; cursor: pointer;">
+                            AS
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1>Haydovchilar</h1>
+                <p>Barcha haydovchilarni boshqaring, kuzating va yuk biriktiring</p>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card total">
+                    <div class="stat-header">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <span class="stat-trend trend-up">
+                            <i class="fas fa-arrow-up"></i> 15%
+                        </span>
+                    </div>
+                    <div class="stat-value">248</div>
+                    <div class="stat-label">Jami Haydovchilar</div>
+                </div>
+
+                <div class="stat-card online">
+                    <div class="stat-header">
+                        <div class="stat-icon">
+                            <i class="fas fa-wifi"></i>
+                        </div>
+                        <span class="stat-trend trend-up">
+                            <i class="fas fa-arrow-up"></i> 8%
+                        </span>
+                    </div>
+                    <div class="stat-value">187</div>
+                    <div class="stat-label">Online</div>
+                </div>
+
+                <div class="stat-card offline">
+                    <div class="stat-header">
+                        <div class="stat-icon">
+                            <i class="fas fa-user-slash"></i>
+                        </div>
+                        <span class="stat-trend trend-down">
+                            <i class="fas fa-arrow-down"></i> 3%
+                        </span>
+                    </div>
+                    <div class="stat-value">42</div>
+                    <div class="stat-label">Offline</div>
+                </div>
+
+                <div class="stat-card verified">
+                    <div class="stat-header">
+                        <div class="stat-icon">
+                            <i class="fas fa-badge-check"></i>
+                        </div>
+                        <span class="stat-trend trend-up">
+                            <i class="fas fa-arrow-up"></i> 24%
+                        </span>
+                    </div>
+                    <div class="stat-value">156</div>
+                    <div class="stat-label">Tasdiqlangan</div>
+                </div>
+            </div>
+
+            <!-- Controls Bar -->
+            <div class="controls-bar">
+                <div class="search-box">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" placeholder="Haydovchi ismi, ID yoki telefon raqami bo'yicha qidirish..." id="searchInput">
+                </div>
+
+                <div class="filters">
+                    <select class="filter-select" id="statusFilter">
+                        <option value="all">Barcha holatlar</option>
+                        <option value="online">Online</option>
+                        <option value="offline">Offline</option>
+                        <option value="busy">Band</option>
+                    </select>
+
+                    <select class="filter-select" id="vehicleFilter">
+                        <option value="all">Barcha transportlar</option>
+                        <option value="truck">Yuk mashinasi</option>
+                        <option value="van">Furgon</option>
+                        <option value="pickup">Pikap</option>
+                        <option value="refrigerator">Refrijerator</option>
+                    </select>
+
+                    <select class="filter-select" id="ratingFilter">
+                        <option value="all">Barcha reytinglar</option>
+                        <option value="5">5 ★</option>
+                        <option value="4">4+ ★</option>
+                        <option value="3">3+ ★</option>
+                        <option value="2">2+ ★</option>
+                    </select>
+
+                    <button class="btn btn-primary" id="addDriverBtn">
+                        <i class="fas fa-plus"></i> Haydovchi qo'shish
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tabs">
+                <div class="tab active" data-tab="all">
+                    Barcha haydovchilar
+                    <span class="tab-badge">248</span>
+                </div>
+                <div class="tab" data-tab="online">
+                    Online
+                    <span class="tab-badge">187</span>
+                </div>
+                <div class="tab" data-tab="verified">
+                    Tasdiqlangan
+                </div>
+                <div class="tab" data-tab="available">
+                    Bo'sh
+                    <span class="tab-badge">98</span>
+                </div>
+                <div class="tab" data-tab="top">
+                    Top reyting
+                </div>
+                <div class="tab" data-tab="new">
+                    Yangi qo'shilgan
+                    <span class="tab-badge">12</span>
+                </div>
+            </div>
+
+            <!-- Drivers Grid -->
+            <div class="drivers-grid" id="driversGrid">
+                <!-- Driver cards will be populated by JavaScript -->
+            </div>
+
+            <!-- Empty State (hidden by default) -->
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <div class="empty-icon">
+                    <i class="fas fa-user-slash"></i>
+                </div>
+                <h3>Haydovchilar topilmadi</h3>
+                <p>Hozircha qidiruv shartlariga mos haydovchilar mavjud emas. Filtrlarni o'zgartirib ko'ring yoki yangi haydovchi qo'shing.</p>
+                <button class="btn btn-primary" id="addFirstDriverBtn">
+                    <i class="fas fa-plus"></i> Haydovchi qo'shish
+                </button>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <div class="pagination-info">
+                    <span id="showingInfo">1-10 of 248 haydovchilar</span>
+                </div>
+                <div class="pagination-controls">
+                    <button class="page-btn" id="prevPage" disabled>
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="page-btn active">1</button>
+                    <button class="page-btn">2</button>
+                    <button class="page-btn">3</button>
+                    <button class="page-btn">4</button>
+                    <button class="page-btn">5</button>
+                    <button class="page-btn" id="nextPage">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Driver Details Modal -->
+    <div class="modal" id="driverModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalDriverName">Haydovchi Ma'lumotlari</h3>
+                <button class="modal-close" onclick="closeModal('driverModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="driverModalContent">
+                    <!-- Driver details will be loaded here -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal('driverModal')">
+                    Yopish
+                </button>
+                <button class="btn btn-primary" id="assignLoadBtn">
+                    <i class="fas fa-truck-loading"></i> Yuk biriktirish
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Assign Load Modal -->
+    <div class="modal" id="assignModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Yuk Biriktirish</h3>
+                <button class="modal-close" onclick="closeModal('assignModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label style="display: block; font-weight: 500; margin-bottom: 0.5rem; color: var(--gray-700);">
+                        Yukni tanlang
+                    </label>
+                    <select class="filter-select" style="width: 100%;" id="loadSelect">
+                        <option value="">Yukni tanlang...</option>
+                        <option value="YUK-2024-001">YUK-2024-001 - Toshkent → Samarqand</option>
+                        <option value="YUK-2024-004">YUK-2024-004 - Buxoro → Navoiy</option>
+                        <option value="YUK-2024-008">YUK-2024-008 - Toshkent → Nukus</option>
+                    </select>
+                </div>
+                
+                <div class="form-group" style="margin-top: 1rem;">
+                    <label style="display: block; font-weight: 500; margin-bottom: 0.5rem; color: var(--gray-700);">
+                        Qo'shimcha ma'lumot
+                    </label>
+                    <textarea style="width: 100%; padding: 0.75rem; border: 1px solid var(--gray-300); border-radius: var(--radius-md); font-family: inherit;" rows="3" placeholder="Haydovchiga qo'shimcha ko'rsatmalar..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal('assignModal')">
+                    Bekor qilish
+                </button>
+                <button class="btn btn-success" onclick="assignLoad()">
+                    <i class="fas fa-check"></i> Biriktirish
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample Data
+        const sampleDrivers = [
+            {
+                id: "DRV-001",
+                name: "John Doe",
+                phone: "+99890 123 45 67",
+                email: "john.doe@example.com",
+                status: "online",
+                verified: true,
+                rating: 4.8,
+                ratingCount: 124,
+                location: "Toshkent, Yunusobod",
+                vehicle: {
+                    type: "Yuk mashinasi",
+                    model: "MAN TGS",
+                    number: "01 A 123 AA",
+                    capacity: "20 tonna",
+                    year: 2022
+                },
+                stats: {
+                    completed: 89,
+                    active: 1,
+                    cancelled: 2,
+                    earnings: 12500000
+                },
+                joined: "2023-03-15",
+                featured: true,
+                coordinates: { x: 30, y: 40 }
+            },
+            {
+                id: "DRV-002",
+                name: "Ali Valiyev",
+                phone: "+99890 234 56 78",
+                email: "ali.valiyev@example.com",
+                status: "busy",
+                verified: true,
+                rating: 4.5,
+                ratingCount: 87,
+                location: "Samarqand, Registon",
+                vehicle: {
+                    type: "Refrijerator",
+                    model: "Isuzu NPR",
+                    number: "30 B 456 BB",
+                    capacity: "8 tonna",
+                    year: 2021
+                },
+                stats: {
+                    completed: 67,
+                    active: 1,
+                    cancelled: 3,
+                    earnings: 9800000
+                },
+                joined: "2023-05-20",
+                featured: false,
+                coordinates: { x: 60, y: 70 }
+            },
+            {
+                id: "DRV-003",
+                name: "Hasan Husanov",
+                phone: "+99890 345 67 89",
+                email: "hasan.husanov@example.com",
+                status: "online",
+                verified: true,
+                rating: 4.9,
+                ratingCount: 156,
+                location: "Farg'ona, Markaz",
+                vehicle: {
+                    type: "Yuk mashinasi",
+                    model: "Kamaz 6520",
+                    number: "40 C 789 CC",
+                    capacity: "15 tonna",
+                    year: 2020
+                },
+                stats: {
+                    completed: 112,
+                    active: 0,
+                    cancelled: 1,
+                    earnings: 16800000
+                },
+                joined: "2022-11-10",
+                featured: true,
+                coordinates: { x: 20, y: 80 }
+            },
+            {
+                id: "DRV-004",
+                name: "Sherzod Qodirov",
+                phone: "+99890 456 78 90",
+                email: "sherzod.qodirov@example.com",
+                status: "offline",
+                verified: true,
+                rating: 4.7,
+                ratingCount: 92,
+                location: "Buxoro, Eski shahar",
+                vehicle: {
+                    type: "Furgon",
+                    model: "Mercedes Sprinter",
+                    number: "80 D 012 DD",
+                    capacity: "3 tonna",
+                    year: 2023
+                },
+                stats: {
+                    completed: 45,
+                    active: 0,
+                    cancelled: 5,
+                    earnings: 6700000
+                },
+                joined: "2024-01-05",
+                featured: false,
+                coordinates: { x: 50, y: 20 }
+            },
+            {
+                id: "DRV-005",
+                name: "Akmal Jobirov",
+                phone: "+99890 567 89 01",
+                email: "akmal.jobirov@example.com",
+                status: "online",
+                verified: false,
+                rating: 4.6,
+                ratingCount: 78,
+                location: "Andijon, Avtovokzal",
+                vehicle: {
+                    type: "Pikap",
+                    model: "Toyota Hilux",
+                    number: "50 E 345 EE",
+                    capacity: "1.5 tonna",
+                    year: 2021
+                },
+                stats: {
+                    completed: 34,
+                    active: 1,
+                    cancelled: 2,
+                    earnings: 5100000
+                },
+                joined: "2024-02-28",
+                featured: false,
+                coordinates: { x: 70, y: 60 }
+            },
+            {
+                id: "DRV-006",
+                name: "Bekzod Nurmatov",
+                phone: "+99890 678 90 12",
+                email: "bekzod.nurmatov@example.com",
+                status: "busy",
+                verified: true,
+                rating: 4.4,
+                ratingCount: 56,
+                location: "Namangan, Chust",
+                vehicle: {
+                    type: "Yuk mashinasi",
+                    model: "Volvo FH",
+                    number: "60 F 678 FF",
+                    capacity: "25 tonna",
+                    year: 2022
+                },
+                stats: {
+                    completed: 78,
+                    active: 1,
+                    cancelled: 4,
+                    earnings: 11700000
+                },
+                joined: "2023-08-12",
+                featured: true,
+                coordinates: { x: 40, y: 30 }
+            },
+            {
+                id: "DRV-007",
+                name: "Javohir Sattorov",
+                phone: "+99890 789 01 23",
+                email: "javohir.sattorov@example.com",
+                status: "online",
+                verified: true,
+                rating: 4.3,
+                ratingCount: 45,
+                location: "Qarshi, Markaz",
+                vehicle: {
+                    type: "Furgon",
+                    model: "Ford Transit",
+                    number: "70 G 901 GG",
+                    capacity: "2.5 tonna",
+                    year: 2020
+                },
+                stats: {
+                    completed: 23,
+                    active: 0,
+                    cancelled: 1,
+                    earnings: 3450000
+                },
+                joined: "2024-03-10",
+                featured: false,
+                coordinates: { x: 80, y: 90 }
+            },
+            {
+                id: "DRV-008",
+                name: "Dilshod Rajabov",
+                phone: "+99890 890 12 34",
+                email: "dilshod.rajabov@example.com",
+                status: "offline",
+                verified: false,
+                rating: 4.8,
+                ratingCount: 112,
+                location: "Navoiy, Zarafshon",
+                vehicle: {
+                    type: "Refrijerator",
+                    model: "Hyundai HD78",
+                    number: "90 H 234 HH",
+                    capacity: "5 tonna",
+                    year: 2023
+                },
+                stats: {
+                    completed: 91,
+                    active: 0,
+                    cancelled: 3,
+                    earnings: 13650000
+                },
+                joined: "2023-12-01",
+                featured: false,
+                coordinates: { x: 10, y: 50 }
+            },
+            {
+                id: "DRV-009",
+                name: "Rustam Karimov",
+                phone: "+99890 901 23 45",
+                email: "rustam.karimov@example.com",
+                status: "online",
+                verified: true,
+                rating: 4.9,
+                ratingCount: 189,
+                location: "Termiz, Markaz",
+                vehicle: {
+                    type: "Yuk mashinasi",
+                    model: "Scania R450",
+                    number: "01 I 567 II",
+                    capacity: "30 tonna",
+                    year: 2021
+                },
+                stats: {
+                    completed: 134,
+                    active: 0,
+                    cancelled: 2,
+                    earnings: 20100000
+                },
+                joined: "2022-07-15",
+                featured: true,
+                coordinates: { x: 90, y: 10 }
+            },
+            {
+                id: "DRV-010",
+                name: "Sardor Toshmatov",
+                phone: "+99890 012 34 56",
+                email: "sardor.toshmatov@example.com",
+                status: "busy",
+                verified: true,
+                rating: 4.7,
+                ratingCount: 67,
+                location: "Guliston, Yangi turar joy",
+                vehicle: {
+                    type: "Pikap",
+                    model: "Mitsubishi L200",
+                    number: "02 J 890 JJ",
+                    capacity: "1.2 tonna",
+                    year: 2022
+                },
+                stats: {
+                    completed: 41,
+                    active: 1,
+                    cancelled: 0,
+                    earnings: 6150000
+                },
+                joined: "2024-01-20",
+                featured: false,
+                coordinates: { x: 30, y: 70 }
+            }
+        ];
+
+        // Global variables
+        let currentDrivers = [...sampleDrivers];
+        let currentPage = 1;
+        const itemsPerPage = 9;
+        let currentTab = 'all';
+        let currentSearch = '';
+        let currentFilters = {
+            status: 'all',
+            vehicle: 'all',
+            rating: 'all'
+        };
+        let currentDriverId = null;
+
+        // Format date
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            const now = new Date();
+            const diff = now - date;
+            const diffDays = Math.floor(diff / (1000 * 60 * 60 * 24));
+            
+            if (diffDays < 30) {
+                return `${diffDays} kun oldin`;
+            } else if (diffDays < 365) {
+                const months = Math.floor(diffDays / 30);
+                return `${months} oy oldin`;
+            } else {
+                const years = Math.floor(diffDays / 365);
+                return `${years} yil oldin`;
+            }
+        }
+
+        // Format earnings
+        function formatEarnings(earnings) {
+            if (earnings >= 1000000) {
+                return (earnings / 1000000).toFixed(1) + 'M';
+            } else if (earnings >= 1000) {
+                return (earnings / 1000).toFixed(1) + 'K';
+            }
+            return earnings.toString();
+        }
+
+        // Generate stars
+        function generateStars(rating) {
+            let stars = '';
+            const fullStars = Math.floor(rating);
+            const hasHalfStar = rating % 1 >= 0.5;
+            
+            for (let i = 0; i < fullStars; i++) {
+                stars += '<i class="fas fa-star star"></i>';
+            }
+            
+            if (hasHalfStar) {
+                stars += '<i class="fas fa-star-half-alt star"></i>';
+            }
+            
+            const emptyStars = 5 - fullStars - (hasHalfStar ? 1 : 0);
+            for (let i = 0; i < emptyStars; i++) {
+                stars += '<i class="far fa-star star"></i>';
+            }
+            
+            return stars;
+        }
+
+        // Filter drivers based on current criteria
+        function filterDrivers() {
+            let filtered = sampleDrivers.filter(driver => {
+                // Search filter
+                if (currentSearch) {
+                    const searchLower = currentSearch.toLowerCase();
+                    const matches = 
+                        driver.id.toLowerCase().includes(searchLower) ||
+                        driver.name.toLowerCase().includes(searchLower) ||
+                        driver.phone.toLowerCase().includes(searchLower) ||
+                        driver.email.toLowerCase().includes(searchLower) ||
+                        driver.location.toLowerCase().includes(searchLower);
+                    
+                    if (!matches) return false;
+                }
+
+                // Status filter
+                if (currentFilters.status !== 'all' && driver.status !== currentFilters.status) {
+                    return false;
+                }
+
+                // Vehicle filter
+                if (currentFilters.vehicle !== 'all') {
+                    const vehicleType = driver.vehicle.type.toLowerCase();
+                    const filterType = currentFilters.vehicle.toLowerCase();
+                    
+                    if (filterType === 'truck' && !vehicleType.includes('yuk')) return false;
+                    if (filterType === 'van' && !vehicleType.includes('furgon')) return false;
+                    if (filterType === 'pickup' && !vehicleType.includes('pikap')) return false;
+                    if (filterType === 'refrigerator' && !vehicleType.includes('refrijerator')) return false;
+                }
+
+                // Rating filter
+                if (currentFilters.rating !== 'all') {
+                    const minRating = parseInt(currentFilters.rating);
+                    if (driver.rating < minRating) return false;
+                }
+
+                // Tab filter
+                switch(currentTab) {
+                    case 'online':
+                        return driver.status === 'online';
+                    case 'verified':
+                        return driver.verified;
+                    case 'available':
+                        return driver.status === 'online' && driver.stats.active === 0;
+                    case 'top':
+                        return driver.rating >= 4.7;
+                    case 'new':
+                        const joinDate = new Date(driver.joined);
+                        const now = new Date();
+                        const diffDays = Math.floor((now - joinDate) / (1000 * 60 * 60 * 24));
+                        return diffDays <= 30;
+                    default:
+                        return true;
+                }
+            });
+
+            return filtered;
+        }
+
+        // Render drivers grid
+        function renderDriversGrid() {
+            const driversGrid = document.getElementById('driversGrid');
+            const emptyState = document.getElementById('emptyState');
+            const pagination = document.querySelector('.pagination');
+            const showingInfo = document.getElementById('showingInfo');
+
+            // Apply filters
+            currentDrivers = filterDrivers();
+            
+            // Calculate pagination
+            const totalPages = Math.ceil(currentDrivers.length / itemsPerPage);
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const pageDrivers = currentDrivers.slice(startIndex, endIndex);
+
+            // Show/hide empty state
+            if (currentDrivers.length === 0) {
+                driversGrid.style.display = 'none';
+                pagination.style.display = 'none';
+                emptyState.style.display = 'block';
+                return;
+            } else {
+                driversGrid.style.display = 'grid';
+                pagination.style.display = 'flex';
+                emptyState.style.display = 'none';
+            }
+
+            // Update showing info
+            showingInfo.textContent = `${startIndex + 1}-${Math.min(endIndex, currentDrivers.length)} of ${currentDrivers.length} haydovchilar`;
+
+            // Render driver cards
+            driversGrid.innerHTML = '';
+
+            pageDrivers.forEach(driver => {
+                const card = document.createElement('div');
+                card.className = `driver-card ${driver.featured ? 'featured' : ''}`;
+                card.dataset.id = driver.id;
+                
+                // Status class
+                const statusClass = `status-${driver.status}`;
+                const statusText = {
+                    online: 'Online',
+                    offline: 'Offline',
+                    busy: 'Band'
+                }[driver.status];
+
+                card.innerHTML = `
+                    <div class="driver-header">
+                        <div class="driver-avatar">
+                            ${driver.name.charAt(0)}
+                            <div class="driver-status ${statusClass}"></div>
+                        </div>
+                        <div class="driver-info">
+                            <div class="driver-name">
+                                ${driver.name}
+                                ${driver.verified ? '<i class="fas fa-badge-check driver-verified" title="Tasdiqlangan"></i>' : ''}
+                            </div>
+                            <div class="driver-rating">
+                                ${generateStars(driver.rating)}
+                                <span class="rating-text">${driver.rating}</span>
+                                <span class="rating-count">(${driver.ratingCount})</span>
+                            </div>
+                            <div class="driver-id">${driver.id}</div>
+                            <div class="driver-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                ${driver.location}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="driver-details">
+                        <div class="details-grid">
+                            <div class="detail-item">
+                                <div class="detail-label">Telefon</div>
+                                <div class="detail-value phone">${driver.phone}</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Transport</div>
+                                <div class="detail-value">${driver.vehicle.type}</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Roʻyxatdan oʻtgan</div>
+                                <div class="detail-value">${formatDate(driver.joined)}</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Holat</div>
+                                <div class="detail-value">${statusText}</div>
+                            </div>
+                        </div>
+                        
+                        <div class="map-preview">
+                            <div class="driver-marker" style="top: ${driver.coordinates.y}%; left: ${driver.coordinates.x}%;"></div>
+                            <div style="text-align: center; color: var(--gray-600);">
+                                <i class="fas fa-map-marked-alt" style="font-size: 2rem; margin-bottom: 0.5rem;"></i>
+                                <div>Real vaqtda joylashuv</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="driver-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">${driver.stats.completed}</div>
+                            <div class="stat-label">Yakunlangan</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">${driver.stats.active}</div>
+                            <div class="stat-label">Faol</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">${formatEarnings(driver.stats.earnings)}</div>
+                            <div class="stat-label">Daromad</div>
+                        </div>
+                    </div>
+                    
+                    <div class="driver-actions">
+                        <button class="action-btn call" onclick="callDriver('${driver.id}')">
+                            <i class="fas fa-phone"></i> Qo'ng'iroq
+                        </button>
+                        <button class="action-btn message" onclick="messageDriver('${driver.id}')">
+                            <i class="fas fa-comment"></i> Xabar
+                        </button>
+                        <button class="action-btn assign" onclick="openAssignModal('${driver.id}')">
+                            <i class="fas fa-truck-loading"></i> Yuk
+                        </button>
+                    </div>
+                `;
+
+                // Add click event for viewing details
+                card.addEventListener('click', (e) => {
+                    if (!e.target.closest('.driver-actions') && !e.target.closest('.action-btn')) {
+                        viewDriverDetails(driver.id);
+                    }
+                });
+
+                driversGrid.appendChild(card);
+            });
+
+            // Update pagination buttons
+            updatePagination(totalPages);
+        }
+
+        // Update pagination
+        function updatePagination(totalPages) {
+            const prevBtn = document.getElementById('prevPage');
+            const nextBtn = document.getElementById('nextPage');
+            const paginationControls = document.querySelector('.pagination-controls');
+
+            // Update prev/next buttons
+            prevBtn.disabled = currentPage === 1;
+            nextBtn.disabled = currentPage === totalPages;
+
+            // Update page number buttons
+            const pageButtons = paginationControls.querySelectorAll('.page-btn:not(#prevPage):not(#nextPage)');
+            pageButtons.forEach((btn, index) => {
+                if (index < totalPages) {
+                    const pageNum = index + 1;
+                    btn.textContent = pageNum;
+                    btn.style.display = 'flex';
+                    btn.classList.toggle('active', pageNum === currentPage);
+                    btn.onclick = () => changePage(pageNum);
+                } else {
+                    btn.style.display = 'none';
+                }
+            });
+
+            // Show only first 5 pages if more exist
+            if (totalPages > 5) {
+                pageButtons.forEach((btn, index) => {
+                    if (index >= 5) {
+                        btn.style.display = 'none';
+                    }
+                });
+            }
+        }
+
+        // Change page
+        function changePage(page) {
+            currentPage = page;
+            renderDriversGrid();
+            window.scrollTo({ top: document.querySelector('.drivers-grid').offsetTop - 100, behavior: 'smooth' });
+        }
+
+        // View driver details
+        function viewDriverDetails(id) {
+            const driver = sampleDrivers.find(d => d.id === id);
+            if (!driver) return;
+
+            currentDriverId = id;
+            
+            const modalContent = document.getElementById('driverModalContent');
+            modalContent.innerHTML = `
+                <div style="display: flex; flex-direction: column; gap: var(--space-lg);">
+                    <div style="display: flex; align-items: center; gap: var(--space-md);">
+                        <div class="driver-avatar" style="width: 60px; height: 60px; font-size: 1.5rem;">
+                            ${driver.name.charAt(0)}
+                            <div class="driver-status status-${driver.status}"></div>
+                        </div>
+                        <div>
+                            <h3 style="margin-bottom: 0.25rem;">${driver.name}</h3>
+                            <div style="color: var(--gray-500); font-size: 0.875rem;">${driver.id}</div>
+                        </div>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-md);">
+                        <div>
+                            <div style="font-size: 0.75rem; color: var(--gray-500); margin-bottom: 0.25rem;">Telefon</div>
+                            <div style="font-weight: 600;">${driver.phone}</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 0.75rem; color: var(--gray-500); margin-bottom: 0.25rem;">Email</div>
+                            <div style="font-weight: 600;">${driver.email}</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 0.75rem; color: var(--gray-500); margin-bottom: 0.25rem;">Joylashuv</div>
+                            <div style="font-weight: 600;">${driver.location}</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 0.75rem; color: var(--gray-500); margin-bottom: 0.25rem;">Status</div>
+                            <div style="font-weight: 600;">${driver.status === 'online' ? 'Online' : driver.status === 'busy' ? 'Band' : 'Offline'}</div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 style="margin-bottom: var(--space-sm); color: var(--gray-900);">Transport Ma'lumotlari</h4>
+                        <div style="background: var(--gray-50); padding: var(--space-md); border-radius: var(--radius-md);">
+                            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-sm);">
+                                <div>
+                                    <div style="font-size: 0.75rem; color: var(--gray-500);">Turi</div>
+                                    <div style="font-weight: 600;">${driver.vehicle.type}</div>
+                                </div>
+                                <div>
+                                    <div style="font-size: 0.75rem; color: var(--gray-500);">Modeli</div>
+                                    <div style="font-weight: 600;">${driver.vehicle.model}</div>
+                                </div>
+                                <div>
+                                    <div style="font-size: 0.75rem; color: var(--gray-500);">Raqami</div>
+                                    <div style="font-weight: 600; font-family: 'Courier New', monospace;">${driver.vehicle.number}</div>
+                                </div>
+                                <div>
+                                    <div style="font-size: 0.75rem; color: var(--gray-500);">Sig'imi</div>
+                                    <div style="font-weight: 600;">${driver.vehicle.capacity}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 style="margin-bottom: var(--space-sm); color: var(--gray-900);">Statistikalar</h4>
+                        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-sm); text-align: center;">
+                            <div style="padding: var(--space-sm); background: rgba(67, 97, 238, 0.1); border-radius: var(--radius-md);">
+                                <div style="font-size: 1.5rem; font-weight: 700; color: var(--primary);">${driver.stats.completed}</div>
+                                <div style="font-size: 0.75rem; color: var(--gray-500);">Yakunlangan</div>
+                            </div>
+                            <div style="padding: var(--space-sm); background: rgba(76, 201, 240, 0.1); border-radius: var(--radius-md);">
+                                <div style="font-size: 1.5rem; font-weight: 700; color: var(--success);">${driver.stats.active}</div>
+                                <div style="font-size: 0.75rem; color: var(--gray-500);">Faol</div>
+                            </div>
+                            <div style="padding: var(--space-sm); background: rgba(248, 150, 30, 0.1); border-radius: var(--radius-md);">
+                                <div style="font-size: 1.5rem; font-weight: 700; color: var(--warning);">${driver.stats.cancelled}</div>
+                                <div style="font-size: 0.75rem; color: var(--gray-500);">Bekor</div>
+                            </div>
+                            <div style="padding: var(--space-sm); background: rgba(114, 9, 183, 0.1); border-radius: var(--radius-md);">
+                                <div style="font-size: 1.5rem; font-weight: 700; color: var(--secondary);">${formatEarnings(driver.stats.earnings)}</div>
+                                <div style="font-size: 0.75rem; color: var(--gray-500);">Daromad</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                            <h4 style="margin: 0; color: var(--gray-900);">Reyting</h4>
+                            <div style="display: flex; align-items: center; gap: 0.25rem;">
+                                ${generateStars(driver.rating)}
+                                <span style="font-weight: 600;">${driver.rating}</span>
+                                <span style="font-size: 0.75rem; color: var(--gray-500);">(${driver.ratingCount} ta baho)</span>
+                            </div>
+                        </div>
+                        <div style="font-size: 0.875rem; color: var(--gray-600);">
+                            ${driver.verified ? '✅ Tasdiqlangan haydovchi' : '⏳ Tasdiqlash jarayonida'}
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('modalDriverName').textContent = `${driver.name} - Ma'lumotlar`;
+            openModal('driverModal');
+        }
+
+        // Call driver
+        function callDriver(id) {
+            const driver = sampleDrivers.find(d => d.id === id);
+            if (!driver) return;
+            
+            showNotification(`"${driver.name}" ga qo'ng'iroq qilinmoqda: ${driver.phone}`, 'success');
+            
+            // In real app, this would initiate a phone call
+            setTimeout(() => {
+                showNotification('Qo\'ng\'iroq amalga oshirildi!', 'success');
+            }, 1000);
+        }
+
+        // Message driver
+        function messageDriver(id) {
+            const driver = sampleDrivers.find(d => d.id === id);
+            if (!driver) return;
+            
+            const message = prompt(`${driver.name} ga xabar yozing:`, "Salom, yuk haqida gaplashamizmi?");
+            if (message) {
+                showNotification(`"${driver.name}" ga xabar yuborildi: "${message}"`, 'success');
+            }
+        }
+
+        // Open assign modal
+        function openAssignModal(id) {
+            currentDriverId = id;
+            const driver = sampleDrivers.find(d => d.id === id);
+            if (!driver) return;
+            
+            // Update modal title
+            document.querySelector('#assignModal .modal-title').textContent = `${driver.name} ga yuk biriktirish`;
+            openModal('assignModal');
+        }
+
+        // Assign load to driver
+        function assignLoad() {
+            const loadSelect = document.getElementById('loadSelect');
+            const selectedLoad = loadSelect.value;
+            
+            if (!selectedLoad) {
+                showNotification('Iltimos, yukni tanlang!', 'warning');
+                return;
+            }
+            
+            const driver = sampleDrivers.find(d => d.id === currentDriverId);
+            if (!driver) return;
+            
+            // Update driver stats
+            driver.stats.active += 1;
+            driver.status = 'busy';
+            
+            showNotification(`"${selectedLoad}" yuk "${driver.name}" ga muvaffaqiyatli biriktirildi!`, 'success');
+            
+            // Close modals
+            closeModal('assignModal');
+            closeModal('driverModal');
+            
+            // Refresh grid
+            renderDriversGrid();
+        }
+
+        // Open modal
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close modal
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Show notification
+        function showNotification(message, type = 'success') {
+            // Remove existing notifications
+            document.querySelectorAll('.notification').forEach(n => n.remove());
+            
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'warning' ? 'exclamation-triangle' : 'times-circle'}"></i>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease-out';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // Add new driver
+        function addNewDriver() {
+            const newDriver = {
+                id: `DRV-${String(sampleDrivers.length + 1).padStart(3, '0')}`,
+                name: "Yangi Haydovchi",
+                phone: "+99890 000 00 00",
+                email: "new.driver@example.com",
+                status: "online",
+                verified: false,
+                rating: 0,
+                ratingCount: 0,
+                location: "Toshkent",
+                vehicle: {
+                    type: "Yuk mashinasi",
+                    model: "Yangi model",
+                    number: "01 Z 000 ZZ",
+                    capacity: "10 tonna",
+                    year: 2024
+                },
+                stats: {
+                    completed: 0,
+                    active: 0,
+                    cancelled: 0,
+                    earnings: 0
+                },
+                joined: new Date().toISOString().split('T')[0],
+                featured: false,
+                coordinates: { x: Math.random() * 100, y: Math.random() * 100 }
+            };
+
+            sampleDrivers.unshift(newDriver);
+            currentPage = 1;
+            renderDriversGrid();
+            showNotification(`"${newDriver.name}" yangi haydovchi qo'shildi!`, 'success');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Render initial grid
+            renderDriversGrid();
+
+            // Search input handler
+            document.getElementById('searchInput').addEventListener('input', function(e) {
+                currentSearch = e.target.value;
+                currentPage = 1;
+                renderDriversGrid();
+            });
+
+            // Filter handlers
+            document.getElementById('statusFilter').addEventListener('change', function(e) {
+                currentFilters.status = e.target.value;
+                currentPage = 1;
+                renderDriversGrid();
+            });
+
+            document.getElementById('vehicleFilter').addEventListener('change', function(e) {
+                currentFilters.vehicle = e.target.value;
+                currentPage = 1;
+                renderDriversGrid();
+            });
+
+            document.getElementById('ratingFilter').addEventListener('change', function(e) {
+                currentFilters.rating = e.target.value;
+                currentPage = 1;
+                renderDriversGrid();
+            });
+
+            // Tab handlers
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    if (this.classList.contains('active')) return;
+
+                    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+
+                    currentTab = this.dataset.tab;
+                    currentPage = 1;
+                    renderDriversGrid();
+                });
+            });
+
+            // Button handlers
+            document.getElementById('addDriverBtn').addEventListener('click', addNewDriver);
+            document.getElementById('addFirstDriverBtn').addEventListener('click', addNewDriver);
+            document.getElementById('assignLoadBtn').addEventListener('click', function() {
+                closeModal('driverModal');
+                openAssignModal(currentDriverId);
+            });
+
+            // Pagination button handlers
+            document.getElementById('prevPage').addEventListener('click', function() {
+                if (currentPage > 1) {
+                    changePage(currentPage - 1);
+                }
+            });
+
+            document.getElementById('nextPage').addEventListener('click', function() {
+                changePage(currentPage + 1);
+            });
+
+            // Close modals on overlay click
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        closeModal(this.id);
+                    }
+                });
+            });
+
+            // Auto-refresh every 30 seconds
+            setInterval(() => {
+                // Simulate status updates
+                sampleDrivers.forEach(driver => {
+                    if (Math.random() > 0.7) {
+                        if (driver.status === 'offline' && Math.random() > 0.5) {
+                            driver.status = 'online';
+                        } else if (driver.status === 'online' && driver.stats.active === 0 && Math.random() > 0.8) {
+                            driver.status = 'busy';
+                            driver.stats.active += 1;
+                        }
+                    }
+                });
+                
+                // Refresh grid
+                renderDriversGrid();
+            }, 30000);
+
+            // Keyboard shortcuts
+            document.addEventListener('keydown', function(e) {
+                // Ctrl+F for search focus
+                if (e.ctrlKey && e.key === 'f') {
+                    e.preventDefault();
+                    document.getElementById('searchInput').focus();
+                }
+
+                // Ctrl+N for new driver
+                if (e.ctrlKey && e.key === 'n') {
+                    e.preventDefault();
+                    addNewDriver();
+                }
+
+                // Escape to clear search and close modals
+                if (e.key === 'Escape') {
+                    const openModal = document.querySelector('.modal.active');
+                    if (openModal) {
+                        closeModal(openModal.id);
+                    } else {
+                        document.getElementById('searchInput').value = '';
+                        currentSearch = '';
+                        renderDriversGrid();
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

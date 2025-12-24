@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yuk.uz</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ================= GLOBAL ================= */
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary: #7209b7;
+            --white: #fff;
+            --gray-50: #f8f9fa;
+            --gray-100: #e9ecef;
+            --gray-200: #dee2e6;
+            --gray-600: #666;
+            --gray-800: #212529;
+            --success: #4cc9f0;
+            --danger: #f72585;
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, .1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: linear-gradient(135deg, #4361ee, #7209b7);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        section {
+            width: 100%;
+            max-width: 600px;
+            background: #fff;
+            border-radius: 24px;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            display: none;
+            animation: fadeIn .4s ease;
+        }
+
+        section.active {
+            display: block
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        /* ================= SHARED ================= */
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            padding: 35px 25px;
+            text-align: center;
+            position: relative;
+        }
+
+        .back {
+            position: absolute;
+            left: 20px;
+            top: 25px;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, .2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .logo {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .content {
+            padding: 30px
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+        }
+
+        button:disabled {
+            opacity: .5
+        }
+
+        .card {
+            border: 2px solid var(--gray-100);
+            border-radius: 16px;
+            padding: 18px;
+            display: flex;
+            gap: 15px;
+            cursor: pointer;
+            margin-bottom: 15px;
+        }
+
+        .card.active {
+            border-color: var(--primary);
+            background: rgba(67, 97, 238, .05)
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            border: 2px solid var(--gray-100);
+            margin-bottom: 15px;
+        }
+
+        /* ================= PROFILE (ORIGINAL, UNCHANGED) ================= */
+        .profile-container {
+            box-shadow: none
+        }
+
+        .profile-header {
+            padding: 30px
+        }
+
+        .profile-content {
+            padding: 30px
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: rgba(255, 255, 255, .3);
+            border-radius: 3px
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #fff;
+            width: 25%;
+            transition: .3s
+        }
+
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            position: relative
+        }
+
+        .step-indicator::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 30px;
+            right: 30px;
+            height: 3px;
+            background: var(--gray-100)
+        }
+
+        .step {
+            flex: 1;
+            text-align: center;
+            z-index: 2
+        }
+
+        .step-circle {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 3px solid var(--gray-100);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 8px;
+            font-weight: 600;
+            color: var(--gray-600)
+        }
+
+        .step.active .step-circle {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary)
+        }
+
+        .step.completed .step-circle {
+            background: var(--success);
+            color: #fff;
+            border-color: var(--success)
+        }
+
+        .step.completed .step-circle::after {
+            content: '✓'
+        }
+
+        .step-form {
+            display: none
+        }
+
+        .step-form.active {
+            display: block
+        }
+
+        .vehicle-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 12px
+        }
+
+        .vehicle-option {
+            border: 2px solid var(--gray-100);
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer
+        }
+
+        .vehicle-option.active {
+            border-color: var(--primary);
+            background: rgba(67, 97, 238, .05)
+        }
+
+        .step-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px
+        }
+
+        .btn-secondary {
+            background: var(--gray-50);
+            color: #000
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ============ WELCOME ============ -->
+    <section id="welcome-screen" class="active">
+        <div class="header">
+            <div class="logo"><i class="fas fa-truck-loading"></i> Yuk.uz</div>
+            <p>Rolingizni tanlang</p>
+        </div>
+        <div class="content">
+            <div class="card" onclick="selectRole('sender',this)">
+                <i class="fas fa-box"></i> Yuk beruvchi
+            </div>
+            <div class="card" onclick="selectRole('driver',this)">
+                <i class="fas fa-truck"></i> Haydovchi
+            </div>
+            <button id="welcomeNext" disabled onclick="goTo('language-screen')">Davom etish</button>
+        </div>
+    </section>
+
+    <!-- ============ LANGUAGE ============ -->
+    <section id="language-screen">
+        <div class="header">
+            <div class="back" onclick="goTo('welcome-screen')"><i class="fas fa-arrow-left"></i></div>
+            <div class="logo">Tilni tanlang</div>
+        </div>
+        <div class="content">
+            <div class="card active" onclick="setLang('uz',this)">O'zbekcha</div>
+            <div class="card" onclick="setLang('ru',this)">Русский</div>
+            <div class="card" onclick="setLang('en',this)">English</div>
+            <button onclick="goTo('auth-screen')">Davom etish</button>
+        </div>
+    </section>
+
+    <!-- ============ AUTH ============ -->
+    <section id="auth-screen">
+        <div class="header">
+            <div class="back" onclick="goTo('language-screen')"><i class="fas fa-arrow-left"></i></div>
+            <div class="logo">Kirish</div>
+        </div>
+        <div class="content">
+            <input placeholder="Telefon raqam">
+            <input type="password" placeholder="Parol">
+            <button onclick="goTo('profile-screen')">Kirish</button>
+        </div>
+    </section>
+
+    <!-- ============ PROFILE ============ -->
+    <section id="profile-screen">
+        <div class="profile-container">
+
+            <div class="profile-header">
+                <div class="logo">
+                    <div class="logo-icon"><i class="fas fa-truck-loading"></i></div>
+                    <div class="logo-text">Yuk.uz</div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <div class="profile-content">
+
+                <div class="step-indicator">
+                    <div class="step active" data-step="1">
+                        <div class="step-circle">1</div>
+                    </div>
+                    <div class="step" data-step="2">
+                        <div class="step-circle">2</div>
+                    </div>
+                    <div class="step" data-step="3">
+                        <div class="step-circle">3</div>
+                    </div>
+                    <div class="step" data-step="4">
+                        <div class="step-circle">4</div>
+                    </div>
+                </div>
+
+                <div class="step-form active" id="step1">
+                    <input id="firstName" placeholder="Ism">
+                    <input id="lastName" placeholder="Familiya">
+                    <div class="step-actions">
+                        <button class="btn-secondary" disabled>Orqaga</button>
+                        <button onclick="nextStep()">Keyingi</button>
+                    </div>
+                </div>
+
+                <div class="step-form" id="step2">
+                    <input id="address" placeholder="Manzil">
+                    <select id="city">
+                        <option value="">Shahar</option>
+                        <option>Toshkent</option>
+                    </select>
+                    <div class="step-actions">
+                        <button class="btn-secondary" onclick="prevStep()">Orqaga</button>
+                        <button onclick="nextStep()">Keyingi</button>
+                    </div>
+                </div>
+
+                <div class="step-form" id="step3">
+                    <div id="driverFields">
+                        <div class="vehicle-grid">
+                            <div class="vehicle-option" onclick="selectVehicle('truck',this)">Truck</div>
+                        </div>
+                        <input id="capacity" placeholder="Sig'im">
+                    </div>
+                    <div class="step-actions">
+                        <button class="btn-secondary" onclick="prevStep()">Orqaga</button>
+                        <button onclick="nextStep()">Keyingi</button>
+                    </div>
+                </div>
+
+                <div class="step-form" id="step4">
+                    <p>Tayyor 🎉</p>
+                    <button onclick="alert('Profil yakunlandi')">Yakunlash</button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function goTo(id) {
+            document.querySelectorAll('section').forEach(s => s.classList.remove('active'))
+            document.getElementById(id).classList.add('active')
+        }
+
+        function selectRole(role, el) {
+            localStorage.setItem('userRole', role)
+            document.querySelectorAll('#welcome-screen .card').forEach(c => c.classList.remove('active'))
+            el.classList.add('active')
+            document.getElementById('welcomeNext').disabled = false
+        }
+
+        function setLang(lang, el) {
+            localStorage.setItem('lang', lang)
+            document.querySelectorAll('#language-screen .card').forEach(c => c.classList.remove('active'))
+            el.classList.add('active')
+        }
+
+        let step = 1
+        function showStep(n) {
+            document.querySelectorAll('.step-form').forEach(s => s.classList.remove('active'))
+            document.getElementById('step' + n).classList.add('active')
+            step = n
+            document.getElementById('progressFill').style.width = (step / 4 * 100) + '%'
+        }
+        function nextStep() { if (step < 4) showStep(step + 1) }
+        function prevStep() { if (step > 1) showStep(step - 1) }
+        function selectVehicle(v, el) {
+            document.querySelectorAll('.vehicle-option').forEach(o => o.classList.remove('active'))
+            el.classList.add('active')
+        }
+    </script>
+
+</body>
+
+</html>
